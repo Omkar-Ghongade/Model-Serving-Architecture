@@ -1,0 +1,49 @@
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  max_connections: 100
+  request_timeout: 30
+  shutdown_timeout: 10
+
+models:
+  preload: []
+  default:
+    max_batch_size: 32
+    max_batch_timeout_ms: 20
+    queue_size: 1000
+    priority_levels: 3
+
+gpu:
+  device_ids: [0]
+  memory_fraction: 0.9
+  memory_pool_size: 10GB
+  allow_growth: true
+  use_fp16: true
+  cuda_streams_per_device: 4
+
+model_cache:
+  strategy: "lru"
+  max_memory_mb: 7168
+  eviction_margin_mb: 512
+  warmup_on_load: true
+  max_concurrent_loads: 2
+
+batching:
+  strategy: "dynamic"
+  max_batch_size: 64
+  max_batch_timeout_ms: 20
+  queue_wait_timeout_ms: 5000
+  padding: "max"
+  pad_token_id: 0
+
+logging:
+  level: "INFO"
+  format: "json"
+  output: "stdout"
+
+metrics:
+  enabled: true
+  prometheus_port: 9090
+  collect_memory_stats: true
+  collect_gpu_stats: true
